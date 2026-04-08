@@ -11,6 +11,7 @@ import styles from "./Home.module.css";
 import { genres } from "../data";
 import { PodcastContext } from "../context/PodcastContext";
 import { useContext } from "react";
+import RecommendedCarousel from "../components/Carousel";
 
 /**
  * Home page of the Podcast Explorer app.
@@ -41,6 +42,7 @@ export default function Home() {
         <Error message={`Error occurred while fetching podcasts: ${error}`} />
       )}
 
+      <RecommendedCarousel visibleCount={4} />
       {!loading && !error && (
         <>
           <PodcastGrid />
