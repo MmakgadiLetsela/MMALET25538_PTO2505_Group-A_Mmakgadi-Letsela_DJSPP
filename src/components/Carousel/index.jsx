@@ -1,12 +1,12 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import useCarousel from "./useCarousel.js";
-import CarouselTrack from "./CarouselTrack.jsx"
 import Controls from "./Controls.jsx";
 import styles from "./Carousel.module.css";
+import CarouselTrack from "./CarouselTrack.jsx";
 
 
-export default function RecommendedCarousel({ visibleCount = 4 }) {
+export default function RecommendedCarousel({ visibleCount = 4 }) { 
     const navigate = useNavigate();
     const {
         items,
@@ -21,7 +21,7 @@ export default function RecommendedCarousel({ visibleCount = 4 }) {
     function onCardClick(show) {
         navigate(`/show/:id`)
     }
-
+console.log("RecommendedCarousel render")
     return(
         <section className={styles.container} aria-label="Recommended shows" tabIndex={0}>
             <div className={styles.header}>

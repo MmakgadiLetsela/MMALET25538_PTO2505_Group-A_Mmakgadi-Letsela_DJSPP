@@ -11,7 +11,7 @@ import styles from "./Home.module.css";
 import { genres } from "../data";
 import { PodcastContext } from "../context/PodcastContext";
 import { useContext } from "react";
-import RecommendedCarousel from "../components/Carousel";
+import RecommendedCarousel from "../components/Carousel/index.jsx";
 
 /**
  * Home page of the Podcast Explorer app.

@@ -38,25 +38,26 @@ export default function useCarousel ({ visibleCount }) {
             }
         }, 420);
         return () => clearTimeout(t);
-}, [index, extended.length, items.length, startOffset]); 
 
-function goPrev() {
-    if (isAnimating) return;
-    setIndex((i) => i - 1);
-}
-function goNext() {
-    if (isAnimating) return;
-    setIndex((i) => i + 1 );
-}
+    }, [index, extended.length, items.length, startOffset]); 
 
-return{
-    items,
-    extended,
-    index,
-    setIndex,
-    trackRef,
-    isAnimating,
-    goPrev,
-    goNext,
-}
+    function goPrev() {
+        if (isAnimating) return;
+        setIndex((i) => i - 1);
+    }
+    function goNext() {
+        if (isAnimating) return;
+        setIndex((i) => i + 1 );
+    }
+
+    return{
+        items,
+        extended,
+        index,
+        setIndex,
+        trackRef,
+        isAnimating,
+        goPrev,
+        goNext,
+    };
 }
