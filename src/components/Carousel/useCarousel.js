@@ -17,7 +17,7 @@ export default function useCarousel ({ visibleCount = 4 }) {
 
     const applyTransform = useCallback((cardWidth) => {
         if(!trackRef.current) return;
-        const gap = 12;
+        const gap = 24;
         const offset = (startOffset + index) * (cardWidth + gap) * -1;
 
         setIsAnimating(true);
@@ -49,7 +49,7 @@ export default function useCarousel ({ visibleCount = 4 }) {
         if(!trackRef.current || !extended.length) return;
         const card = trackRef.current.querySelector("article");
         if (!card) return;
-        let cardWidth = measuredCardWidthRef.current || card.ClientWidth || 0;
+        let cardWidth = measuredCardWidthRef.current || card.clientWidth || 0;
 
        if (cardWidth === 0) {
             const raf = requestAnimationFrame(() => {
@@ -79,7 +79,7 @@ export default function useCarousel ({ visibleCount = 4 }) {
             if(w > 0 && w !== measuredCardWidthRef.current) {
                 measuredCardWidthRef.current = w;
 
-                const gap = 12;
+                const gap = 24;
                 const offset = (startOffset + index) * (w + gap) *-1;
                 if(trackRef.current) {
                     trackRef.current.style.transition = "none";
@@ -112,7 +112,7 @@ export default function useCarousel ({ visibleCount = 4 }) {
         const w = card.clientWidth || 0;
         if (w > 0) {
             measuredCardWidthRef.current = w;
-            const gap = 12;
+            const gap = 24;
             const offset = (startOffset + index) * (w + gap) *-1;
             track.style.transition = "none";
             track.style.transform = `translateX(${offset}px)`;

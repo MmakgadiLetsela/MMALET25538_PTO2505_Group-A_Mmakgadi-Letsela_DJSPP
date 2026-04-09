@@ -9,14 +9,15 @@ import CarouselTrack from "./CarouselTrack.jsx";
 export default function RecommendedCarousel({ visibleCount = 4 }) { 
     const navigate = useNavigate();
     const {
-        items,
+        //items,
         extended,
         trackRef,
         goPrev,
         goNext,
+        recomputeLayout,
     } = useCarousel({ visibleCount });
 
-    if(!items.length) return null;
+   // if(!items.length) return null;
 
     function onCardClick(show) {
         navigate(`/show/:id`)
@@ -25,11 +26,11 @@ console.log("RecommendedCarousel render")
     return(
         <section className={styles.container} aria-label="Recommended shows" tabIndex={0}>
             <div className={styles.header}>
-                <h3 className={styles.title}>Recommended</h3>
+                <h3 className={styles.title}>Recommended Shows</h3>
                 <Controls onPrev={goPrev} onNext={goNext} />
             </div>
             <div className={styles.viewport}>
-                <CarouselTrack extended={extended} trackRef={trackRef} onCardClick={onCardClick} />
+                <CarouselTrack extended={extended} trackRef={trackRef} onCardClick={onCardClick} recomputeLayout={recomputeLayout} />
             </div>
         </section>
     )
