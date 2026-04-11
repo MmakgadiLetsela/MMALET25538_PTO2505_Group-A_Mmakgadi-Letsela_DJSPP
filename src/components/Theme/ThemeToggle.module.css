@@ -1,0 +1,22 @@
+.toggle{
+    display: inline-flex;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .5rem;
+    border: 1px solid white;
+    background: transparent;
+    color: black;
+    cursor: pointer;
+    transition: background .12s ease, color .12s ease, transform .08s ease;
+    padding: 0;
+}
+
+.toggle:hover{
+    background: rgba(0,0,0,0.04);
+    transform: translateY(-0.0625rem);
+}
+
+.toggle:active{
+    transform: translateY(0);
+}
