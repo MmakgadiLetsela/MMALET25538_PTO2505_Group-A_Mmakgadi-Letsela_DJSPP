@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Carousel.module.css"
+import GenreTags from "../../components/UI/GenreTags";
 
 
 export default function CarouselCard({ show, onClick, recomputeLayout }) {
@@ -10,6 +11,7 @@ export default function CarouselCard({ show, onClick, recomputeLayout }) {
             tabIndex={0}
             onClick={onClick}
             onKeyDown={(e) => e.key === "Enter" && onClick()}
+            aria-label={`Open ${show.title} details`}
         >
             <div className={styles.cardImage}>
                 <img 
@@ -21,10 +23,9 @@ export default function CarouselCard({ show, onClick, recomputeLayout }) {
                 />
             </div>
             <h4 className={styles.cardTitle}>{show.title}</h4>
+
             <div className={styles.cardMeta}>
-                {show.genres?.map((g) => (
-                    <span key={g} className={styles.genreTag}>{g}</span>
-                ))}
+                <GenreTags genres={show.genres} maxTags={2} />
             </div>
             </article>
     );

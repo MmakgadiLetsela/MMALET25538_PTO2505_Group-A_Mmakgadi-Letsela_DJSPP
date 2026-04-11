@@ -1,4 +1,4 @@
-import { genres as genreMap } from "../../data";
+import { genres as genreMap } from "../../data.js";
 import styles from "./GenreTags.module.css";
 
 /**

@@ -9,20 +9,23 @@ import CarouselTrack from "./CarouselTrack.jsx";
 export default function RecommendedCarousel({ visibleCount = 4 }) { 
     const navigate = useNavigate();
     const {
-        //items,
+        items,
         extended,
         trackRef,
         goPrev,
         goNext,
         recomputeLayout,
+        _snapshotReady
     } = useCarousel({ visibleCount });
 
-   // if(!items.length) return null;
+    if (!items.length || !items.length) { 
+        return null;
+    }
 
     function onCardClick(show) {
-        navigate(`/show/:id`)
+        navigate(`/show/${show.id}`)
     }
-console.log("RecommendedCarousel render")
+
     return(
         <section className={styles.container} aria-label="Recommended shows" tabIndex={0}>
             <div className={styles.header}>
