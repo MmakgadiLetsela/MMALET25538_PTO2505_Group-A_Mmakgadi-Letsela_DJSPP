@@ -1,0 +1,31 @@
+import React, { useContext } from "react";
+import { ThemeContext } from "../../context/ThemeContext.jsx";
+import styles from "./ThemeToggle.module.css";
+
+
+export default function ThemeToggle() {
+    const { theme, toggleTheme } = useContext(ThemeContext);
+    const isDark = theme === "dark";
+
+    return (
+        <button
+        className={styles.toggle}
+        onClick={toggleTheme}
+        aria-pressed={isDark}
+        aria-label={isDark ? "Dark mode active. Switch to light mode" : "Light mode active. Switch to dark mode"}
+        title={isDark ? "Dark mode" : "Light mode"}
+        >
+            {isDark ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+            ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5 5L3.5 3.5M20.5 20.5 19 19M5 19l-1.5 1.5M20.5 3.5 19 5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" strokeLinejoin="round"/>
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+            )
+            }
+        </button>
+    )
+}
