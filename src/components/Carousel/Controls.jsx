@@ -1,3 +1,15 @@
+/**
+ * @function Controls 
+ * 
+ * Simple presentational component that renders previous/next buttons for the carousel
+ * 
+ * Props: 
+ * @param {Function} props.onPrev - Called when the previous button is clicked.
+ * @param {Function} props.onNext - Called when the next button is clicked.
+ * 
+ */
+
+
 import React from "react";
 import styles from "./Carousel.module.css";
 

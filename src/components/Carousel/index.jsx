@@ -1,3 +1,14 @@
+/**
+ * @function RecommendedCarousel
+ * 
+ * Ochestrates the carousel UI: header, controls and the track. It uses useCarousel for state and management.
+ * Clicking a card navigates to the shared ShowDetail route where full podcast data is fetched.
+ * 
+ * @param {number} [visibleCount=4] - How many cards are visible at once.
+ * 
+ */
+
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import useCarousel from "./useCarousel.js";

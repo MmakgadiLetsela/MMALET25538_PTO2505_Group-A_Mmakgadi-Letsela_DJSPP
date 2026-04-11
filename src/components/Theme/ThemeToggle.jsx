@@ -1,3 +1,17 @@
+/**
+ * @function ThemeToggle
+ * 
+ * Accessible button that toggles the application theme between light and dark.
+ * The icon reflect the current theme.
+ * 
+ * - Reads 'theme' and 'toggleTheme from ThemeContext.
+ * - Uses aria-pressed and aria-label for accessibility.
+ * - Renders an inline SVG icon that updates when the theme changes.
+ * 
+ * @returns {JSX.Element} A button element that toggles theme on click.
+ */
+
+
 import React, { useContext } from "react";
 import { ThemeContext } from "../../context/ThemeContext.jsx";
 import styles from "./ThemeToggle.module.css";

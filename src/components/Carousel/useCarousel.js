@@ -1,3 +1,16 @@
+/**
+ * @function useCarousel Hook for recommended shows carousel
+ * Provides carousel state and DOM refs for a horizontal, looping carousel above the podcast grid.
+ * The hook takes 12 random preview cards from PodcastContext (persisted to localStorage)
+ * and uses that list until localStorage is cleared or the tab is closed.
+ * 
+ * @param {Object} [options] - Hook options.
+ * @param {number} [option.visibleCount=4] - How many cards are visible at once.
+ * @param {number} [options.snapshotSize=12] - How many random preview items to snapshot for the carousel.
+ * 
+ */
+
+
 import { useEffect, useRef, useState, useCallback, useContext }  from "react";
 import { PodcastContext } from "../../context/PodcastContext.jsx";
 
