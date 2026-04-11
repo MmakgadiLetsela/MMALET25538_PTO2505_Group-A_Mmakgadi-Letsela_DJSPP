@@ -7,6 +7,7 @@
     justify-content: space-around;
     align-items: center;
     margin-bottom: 16px;
+    color: var(--text-color);
 }
 
 .title{
@@ -20,7 +21,7 @@
 }
 
 .btn{
-background: transparent;
+background: var(--tags-color);
 border: .0625rem solid #ddd;
 padding: .375rem .625rem;
 border-radius: .375rem;
@@ -46,9 +47,9 @@ cursor: pointer;
 .card{
     min-width: 13.75rem;
     max-width: 13.75rem;
-    background: #fff;
+    background: var(--bg);
     border-radius: .5rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--card-shadow);
     padding: 1rem;
     cursor: pointer;
     user-select: none;
@@ -77,6 +78,7 @@ cursor: pointer;
     margin: .5rem 0 .25rem;
     font-size: 1rem;
     line-height: 1.2;
+    color: var(--text-color);
 }
 
 .cardMeta{
@@ -85,14 +87,7 @@ cursor: pointer;
     flex-wrap: wrap;
     gap: .5rem;
 }
-.genreTag{
-    background: #eee;
-    color: #333;
-    font-size: .75rem;
-    padding: .125rem .375rem;
-    border-radius: .25rem;
 
-}
 
 /* RESPONSIVE DESIGN */
 

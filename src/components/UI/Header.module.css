@@ -3,11 +3,11 @@
   justify-content: space-between;
   padding: 1rem;
   background: var(--bg);
-  box-shadow: var(--)
+  box-shadow: var(--card-shadow);
 }
 
 .appHeader a {
   text-decoration: none;
-  color: black;
+  color: var(--text-color);
 }
 

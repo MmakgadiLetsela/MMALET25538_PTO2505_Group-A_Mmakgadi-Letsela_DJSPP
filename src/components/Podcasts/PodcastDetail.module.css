@@ -11,16 +11,17 @@ strong {
 .header {
   display: flex;
   gap: 2rem;
-  background: white;
+  background: var(--bg);
   padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--card-shadow);
   margin-bottom: 2rem;
+  color: var(--text-color);
 }
 .backButton {
   background: none;
   border: none;
-  color: #333;
+  color: var(--text-color);
   font-size: 1rem;
   cursor: pointer;
   margin-bottom: 1rem;
@@ -49,27 +50,14 @@ strong {
 }
 
 .description {
-  color: #444;
   margin-bottom: 1rem;
 }
 
-.genres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
 
-.genreBadge {
-  background-color: #e5e7eb;
-  padding: 0.3rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-}
 
 .metaInfo p {
   font-size: 0.875rem;
-  color: #555;
+  color: var(--text-color);
   margin: 0.25rem 0;
 }
 
@@ -86,10 +74,10 @@ strong {
 }
 
 .seasonDetails {
-  background: white;
+  background: var(--bg);
   padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--card-shadow);
 }
 
 .seasonIntro {
@@ -107,6 +95,10 @@ strong {
   align-items: flex-start;
 }
 
+.left h3, .left p{
+  color: var(--text-color);
+}
+
 .dropdown {
   padding: 0.4rem 0.6rem;
   border-radius: 4px;
@@ -114,6 +106,8 @@ strong {
   min-width: 140px;
   height: 40px;
   order: 2;
+  background: var(--card-bg);
+  color: var(--text-color);
 }
 
 .seasonCover,
@@ -143,16 +137,16 @@ strong {
 
 .episodeCard {
   display: flex;
-  background: #f9fafb;
+  background: var(--card-bg);
   padding: 1rem;
   border: 1px solid #e5e7eb;
+  color: var(--text-color);
   border-radius: 6px;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .episodeCard:hover {
   transform: translateY(-4px);
-  background: #ffffff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   border-color: #d1d5db;
 }
@@ -168,7 +162,7 @@ strong {
 }
 
 .episodeDesc {
-  color: #555;
+  color: var(--text-color);
   font-size: 0.875rem;
 }
 

@@ -14,6 +14,6 @@
   cursor: pointer;
 }
 .active {
-  background-color: #2563eb;
+  background-color: var(--tags-color);
   color: white;
 }
