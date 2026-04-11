@@ -1,0 +1,61 @@
+.page{
+    padding: 1.5rem; 
+    max-width: 62.5rem;
+    margin: 0 auto;
+    color: var(--text-color);
+}
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.controls{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.showTitle{
+    margin: 0 0 .5rem 0;
+    font-size: 1.05rem;
+}
+.episodeList{
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+.episodeRow{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.episodeInfo{
+    flex: 1;
+}
+.epTitle{
+    font-weight: 600;
+}
+epMeta{
+    font-size: 1rem;
+    color: var(--muted);
+    margin: .25rem;
+}
+.actions{
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+.unfavBtn{
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.5);
+    padding: .375rem .625rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+.empty{
+    color: var(--muted);
+    padding: 1.5rem 0;
+}
