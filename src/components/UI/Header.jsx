@@ -1,3 +1,4 @@
+import ThemeToggle from "../Theme/ThemeToggle";
 import styles from "./Header.module.css";
 import { Link } from "react-router-dom";
 export default function Header() {
@@ -7,6 +8,9 @@ export default function Header() {
         {" "}
         <Link to="/">🎙️ PodSURGE</Link>
       </h1>
+      <nav className="nav">
+        <ThemeToggle />
+      </nav>
     </header>
   );
 }
