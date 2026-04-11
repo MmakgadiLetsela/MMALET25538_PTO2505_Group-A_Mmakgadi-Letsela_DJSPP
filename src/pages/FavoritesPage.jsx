@@ -11,24 +11,27 @@ import styles from "./FavoritesPage.module.css";
 function groupByShow(favorites) {
     return favorites.reduce((acc, f) => {
         const key = f.showTitle || f.showId || "Unknown Show";
-        if (!acc[key]) acc[key] = {showId: f.showId, episodes: []};
+        if (!acc[key]) acc[key] = {showId: f.showId, episodes: [] };
+        acc[key].episodes.push(f);
         return acc;
     }, {});
 }
 
 export default function FavoritesPage() {
-    const { favorites, removeFavorite } = useContext(FavoritesContext);
+    const { favorites = [], removeFavorite } = useContext(FavoritesContext);
     const [showSort, setShowSort] = useState("title-asc");
     const [episodeSort, setEpisodeSort] = useState("date-new");
 
     const grouped = useMemo(() => {
         const g = groupByShow(favorites);
         const shows = Object.keys(g).map((title) => ({ title, ...g[title] }));
-        shows.sort((a, b) => (showSort === "title-asc" ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title)));
+
+        shows.sort((a, b) => 
+            showSort === "title-asc" ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title));
         shows.forEach((s) => {
             s.episodes.sort((x, y) => {
-                if (episodeSort === "title-asc") return x.episodeTitle.localeCompare(y.episodeTitle);
-                if (episodeSort === "title-desc") return y.episodeTitle.localeCompare(x.episodeTitle);
+                if (episodeSort === "title-asc") return (x.episodeTitle || "").localeCompare(y.episodeTitle || "");
+                if (episodeSort === "title-desc") return (y.episodeTitle || "").localeCompare(x.episodeTitle || "");
                 if (episodeSort === "date-new") return new Date(y.addedAt) - new Date(x.addedAt);
                 return new Date(x.addedAt) - new Date(y.addedAt);
             });
@@ -74,7 +77,7 @@ export default function FavoritesPage() {
                                         <div className={styles.episodeInfo}>
                                             <div className={styles.epTitle}>{ep.episodeTitle}</div>
                                             <div className={styles.epMeta}>
-                                                Season {ep.season} • Episode {ep.episode} • Added {new Date(ep.addedAt).toLocaleString()}
+                                                Season {ep.season} • Episode {ep.episode} • Added {" "}{new Date(ep.addedAt).toLocaleString()}
                                             </div>
                                         </div>
 

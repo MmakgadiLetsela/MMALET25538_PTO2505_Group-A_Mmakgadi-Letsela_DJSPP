@@ -4,10 +4,25 @@
   padding: 1rem;
   background: var(--bg);
   box-shadow: var(--card-shadow);
+  align-items: center;
+
 }
 
 .appHeader a {
   text-decoration: none;
   color: var(--text-color);
 }
-
+.nav{
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.navLink{
+  color: var(--text-color);
+  text-decoration: none;
+  padding: .375rem .5rem;
+  border-radius: .375rem;
+}
+.navLink:hover{
+  background: rgba(0,0,0,0.04);
+}
