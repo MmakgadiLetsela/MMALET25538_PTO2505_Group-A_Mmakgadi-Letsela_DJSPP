@@ -3,11 +3,12 @@ import { useNavigate } from "react-router-dom";
 import styles from "./PodcastDetail.module.css";
 import { formatDate } from "../../utils/formatDate";
 import GenreTags from "../UI/GenreTags";
+import FavoriteButton from "../Favorites/FavoriteButton";
 
 export default function PodcastDetail({ podcast, genres }) {
   const [selectedSeasonIndex, setSelectedSeasonIndex] = useState(0);
   const season = podcast.seasons[selectedSeasonIndex];
-  const navigate = useNavigate(); // ← hook for navigation
+  const navigate = useNavigate();
 
   return (
     <div className={styles.container}>
@@ -39,15 +40,10 @@ export default function PodcastDetail({ podcast, genres }) {
                 <p>Total Seasons:</p>
                 <strong>{podcast.seasons.length} Seasons</strong>
               </div>
-
               <div>
                 <p>Total Episodes:</p>
                 <strong>
-                  {podcast.seasons.reduce(
-                    (acc, s) => acc + s.episodes.length,
-                    0
-                  )}{" "}
-                  Episodes
+                  {podcast.seasons.reduce((acc, s) => acc + s.episodes.length, 0)} Episodes
                 </strong>
               </div>
             </div>
@@ -56,20 +52,20 @@ export default function PodcastDetail({ podcast, genres }) {
       </div>
 
       {/* Season Details */}
+
       <div className={styles.seasonDetails}>
         <div className={styles.seasonIntro}>
           <div className={styles.left}>
-            <img className={styles.seasonCover} src={season.image} />
+            <img className={styles.seasonCover} src={season.image} alt={`Season ${selectedSeasonIndex + 1} cover`} />
             <div>
               <h3>
                 Season {selectedSeasonIndex + 1}: {season.title}
               </h3>
               <p>{season.description}</p>
-              <p className={styles.releaseInfo}>
-                {season.episodes.length} Episodes
-              </p>
+              <p className={styles.releaseInfo}>{season.episodes.length} Episodes</p>
             </div>
           </div>
+
           <select
             value={selectedSeasonIndex}
             onChange={(e) => setSelectedSeasonIndex(Number(e.target.value))}
@@ -82,21 +78,44 @@ export default function PodcastDetail({ podcast, genres }) {
             ))}
           </select>
         </div>
-
         <div className={styles.episodeList}>
-          {season.episodes.map((ep, index) => (
-            <div key={index} className={styles.episodeCard}>
-              <img className={styles.episodeCover} src={season.image} alt="" />
-              <div className={styles.episodeInfo}>
-                <p className={styles.episodeTitle}>
-                  Episode {index + 1}: {ep.title}
-                </p>
-                <p className={styles.episodeDesc}>{ep.description}</p>
+          {season.episodes.map((ep, index) => {
+            // stable composite id when episodes don't have unique ids
+            const episodeNumber = ep.episode ?? index + 1;
+            const seasonNumber = ep.season ?? selectedSeasonIndex + 1;
+            const episodeKey = `${podcast.id}-S${seasonNumber}-E${episodeNumber}`;
+
+            return (
+              <div key={episodeKey} className={styles.episodeCard}>
+                <img className={styles.episodeCover} src={season.image} alt="" />
+                <div className={styles.episodeInfo}>
+                  <p className={styles.episodeTitle}>
+                    Episode {episodeNumber}: {ep.title}
+                  </p>
+                  <p className={styles.episodeDesc}>{ep.description}</p>
+                </div>
+
+                <div className={styles.episodeActions}>
+                  <FavoriteButton
+                    episode={{
+                      id: episodeKey,
+                      title: ep.title,
+                      showId: podcast.id,
+                      showTitle: podcast.title,
+                      season: seasonNumber,
+                      episode: episodeNumber,
+                    }}
+                    small
+                  />
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
+      
+
+     
   );
 }
