@@ -2,16 +2,17 @@ import React, { createContext, useCallback, useEffect, useMemo, useRef, useState
 
 
 export const AudioPlayerContext = createContext({
-    playTrack: (track) => {},
+    playTrack: () => {},
     pause: () => {},
     resume: () => {},
     togglePlay: () => {},
-    seekTo: (seconds) => {},
-    setVolume: (v) => {},
+    seekTo: () => {},
+    setVolume: () => {},
     isPlaying: false,
     currentTime: 0,
     duration: 0,
     currentTrack: null,
+    volume: 1,
 });
 
 const AUDIO_PLAYER_STATE_KEY = "app_audio_player_v1";
@@ -30,10 +31,10 @@ export function AudioPlayerProvider({ children }) {
         a.crossOrigin = "anonymous";
         audioRef.current = a;
 
-        function onTime() {
+        function onTimeUpdate() {
             setCurrentTime(a.currentTime || 0);
         }
-        function onDuration() {
+        function onDurationChange() {
             setDuration(a.duration || 0);
         }
         function onEnded() {
@@ -46,8 +47,8 @@ export function AudioPlayerProvider({ children }) {
             setIsPlaying(false);
         }
 
-        a.addEventListener("timeupdate", onTime);
-        a.addEventListener("durationchange", onDuration);
+        a.addEventListener("timeupdate", onTimeUpdate);
+        a.addEventListener("durationchange", onDurationChange);
         a.addEventListener("ended", onEnded);
         a.addEventListener("play", onPlay);
         a.addEventListener("pause", onPause);
@@ -62,10 +63,12 @@ export function AudioPlayerProvider({ children }) {
                     setCurrentTime(parsed.currentTime || 0);
                     setDuration(a.duration || 0);
                     if (parsed.isPlaying) {
-                        a.play().catch(() => {
-
-                        });
+                        a.play().catch(() => {});
                     }
+                }
+                if (typeof parsed.volume === "number"){
+                    a.volume = parsed.volume;
+                    setVolumeState(parsed.volume);
                 }
             }
         } catch (e) {
@@ -76,8 +79,8 @@ export function AudioPlayerProvider({ children }) {
             a.pause();
             a.removeAttribute("src");
             a.load();
-            a.removeEventListener("timeupdate", onTime);
-            a.removeEventListener("durationchange", onDuration);
+            a.removeEventListener("timeupdate", onTimeUpdate);
+            a.removeEventListener("durationchange", onDurationChange);
             a.removeEventListener("ended", onEnded);
             a.removeEventListener("play", onPlay);
             a.removeEventListener("pause", onPause);
@@ -91,26 +94,31 @@ export function AudioPlayerProvider({ children }) {
                 currentTrack,
                 currentTime,
                 isPlaying,
+                volume,
             };
             localStorage.setItem(AUDIO_PLAYER_STATE_KEY, JSON.stringify(payload));
         } catch (e) {} 
-    }, [currentTrack, currentTime, isPlaying]);
+    }, [currentTrack, currentTime, isPlaying, volume]);
 
     const playTrack = useCallback((track, { startAt = 0, autoplay = true } = {}) => {
         const a = audioRef.current;
         if (!a || !track?.src) return;
-        if (currentTrack?.id !== track.id) {
+
+        const sameTrack = currentTrack?.id === track.id;
+        if (!sameTrack) {
             a.pause();
             a.src = track.src;
             a.currentTime = startAt || 0;
             setCurrentTrack(track);
             setCurrentTime(a.currentTime || 0);
             setDuration(a.duration || 0);
+        } else if (typeof startAt === "number") {
+            a.currentTime = startAt;
+            setCurrentTime(a.currentTime || 0);
         }
-        if (autoplay) {
-            a.play().catch(() => {
 
-            });
+        if (autoplay) {
+            a.play().catch(() => {});
         }
     }, [currentTrack]);
 
