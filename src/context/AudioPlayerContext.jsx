@@ -8,11 +8,14 @@ export const AudioPlayerContext = createContext({
     togglePlay: () => {},
     seekTo: () => {},
     setVolume: () => {},
+    closePlayer: () => {},
+    openPlayer: () => {},
     isPlaying: false,
     currentTime: 0,
     duration: 0,
     currentTrack: null,
     volume: 1,
+    playerVisible: true,
 });
 
 const AUDIO_PLAYER_STATE_KEY = "app_audio_player_v1";
@@ -24,6 +27,17 @@ export function AudioPlayerProvider({ children }) {
     const [duration, setDuration] = useState(0);
     const [currentTrack, setCurrentTrack] = useState(null);
     const [volume, setVolumeState] = useState(1);
+    
+    const [playerVisible, setPlayerVisible] = useState(() => {
+        try {
+            const raw = localStorage.getItem(AUDIO_PLAYER_STATE_KEY);
+            if (!raw) return true;
+            const parsed = JSON.parse(raw);
+            return parsed?.playerVisible !== false;
+        } catch {
+            return true;
+        }
+    });
 
     useEffect(() => {
         const a = new Audio();
@@ -58,6 +72,7 @@ export function AudioPlayerProvider({ children }) {
             if (raw) {
                 const parsed = JSON.parse(raw);
                 if (parsed?.currentTrack?.src) {
+                    setCurrentTrack(parsed.currentTrack);
                     a.src = parsed.currentTrack.src;
                     a.currentTime = parsed.currentTime || 0;
                     setCurrentTime(parsed.currentTime || 0);
@@ -71,9 +86,7 @@ export function AudioPlayerProvider({ children }) {
                     setVolumeState(parsed.volume);
                 }
             }
-        } catch (e) {
-
-        }
+        } catch (e) {}
 
         return () => {
             a.pause();
@@ -95,10 +108,11 @@ export function AudioPlayerProvider({ children }) {
                 currentTime,
                 isPlaying,
                 volume,
+                playerVisible,
             };
             localStorage.setItem(AUDIO_PLAYER_STATE_KEY, JSON.stringify(payload));
         } catch (e) {} 
-    }, [currentTrack, currentTime, isPlaying, volume]);
+    }, [currentTrack, currentTime, isPlaying, volume, playerVisible]);
 
     const playTrack = useCallback((track, { startAt = 0, autoplay = true } = {}) => {
         const a = audioRef.current;
@@ -120,6 +134,7 @@ export function AudioPlayerProvider({ children }) {
         if (autoplay) {
             a.play().catch(() => {});
         }
+        setPlayerVisible(true);
     }, [currentTrack]);
 
     const pause = useCallback(() => {
@@ -156,8 +171,19 @@ export function AudioPlayerProvider({ children }) {
         setVolumeState(vol);
     }, []);
 
+    const closePlayer = useCallback(() => {
+        const a = audioRef.current;
+        if (a && !a.paused) a.pause();
+        setPlayerVisible(false);
+    }, []);
+
+    const openPlayer = useCallback(() => {
+        setPlayerVisible(true);
+    }, []);
+
     useEffect(() => {
         function onBeforeUnload(e) {
+            if (!playerVisible) return undefined;
             if (audioRef.current && !audioRef.current.paused) {
                 const confirmationMessage ="Audio is playing. Are you sure you want to leave?";
                 e.preventDefault();
@@ -168,7 +194,7 @@ export function AudioPlayerProvider({ children }) {
         }
         window.addEventListener("beforeunload", onBeforeUnload);
         return () => window.removeEventListener("beforeunload", onBeforeUnload);
-    }, []);
+    }, [playerVisible]);
 
     const value = useMemo(
         () => ({
@@ -178,13 +204,16 @@ export function AudioPlayerProvider({ children }) {
             togglePlay,
             seekTo,
             setVolume,
+            closePlayer,
+            openPlayer,
             isPlaying,
             currentTime,
             duration,
             currentTrack,
             volume,
+            playerVisible,
         }),
-        [playTrack, pause, resume, togglePlay, seekTo, setVolume, isPlaying, currentTime, duration, currentTrack, volume]
+        [playTrack, pause, resume, togglePlay, seekTo, setVolume,openPlayer, closePlayer, isPlaying, currentTime, duration, currentTrack, volume, playerVisible]
     );
     return <AudioPlayerContext.Provider value={value}>{children}</AudioPlayerContext.Provider>
 }

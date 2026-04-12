@@ -11,6 +11,8 @@ export default function AudioPlayer() {
     togglePlay,
     seekTo,
     setVolume,
+    closePlayer,
+    playerVisible,
   } = useContext(AudioPlayerContext);
 
   const [localTime, setLocalTime] = useState(0);
@@ -25,8 +27,7 @@ export default function AudioPlayer() {
         setSeeking(true);
     }
   function onSeekChange(e) {
-        const v = Number(e.target.value);
-        setLocalTime(v);
+        { setLocalTime(Number(e.target.value)); }
     }
   function onSeekEnd(e) {
         const v = Number(e.target.value);
@@ -41,14 +42,14 @@ export default function AudioPlayer() {
         return `${m}:${s}`;
     }
 
-    if (!currentTrack) return null;
+    if (!currentTrack || !playerVisible) return null;
 
     return (
     <div className={styles.player} role="region" aria-label="Audio player">
       <div className={styles.left}>
             <div className={styles.trackTitle}>
-                <div className={styles.title} title={currentTrack.title}>{currentTrack.title}</div>
-                {currentTrack.meta?.showTitle && <div className={styles.show}>{currentTrack.meta.showTitle}</div>}
+                <div className={styles.episodeTitle} title={currentTrack.title}>{currentTrack.title}</div>
+                {currentTrack.meta?.showTitle && <div className={styles.showTitle}>{currentTrack.meta.showTitle}</div>}
             </div>
       </div>
 
@@ -92,6 +93,15 @@ export default function AudioPlayer() {
                     aria-label="Volume"
                 />
             </label>
+
+            <button
+            className={styles.closeBtn}
+            onClick={closePlayer}
+            aria-label="Close audio player"
+            title="Close player"
+            >
+                ✕
+            </button>
       </div>
     </div>
   );

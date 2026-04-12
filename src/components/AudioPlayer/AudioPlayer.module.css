@@ -10,6 +10,7 @@
     padding: .625rem 1rem;
     background: var(--tags-color);
     border-top: 1px solid var(--text-color);
+    box-shadow: var(--card-shadow);
     z-index: 9999;
 }
 
@@ -23,13 +24,23 @@
 .trackTitle{
     overflow: hidden;
 }
-.title{
+.episodeTitle{
     font-weight: 600;
     color: black;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
     max-width: 13.75rem;
+}
+
+.showTitle{
+    font-size: 1rem;
+    color: black;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 13.75rem;
+
 }
 
 .show{
@@ -94,4 +105,23 @@
 }
 .volumeLabel input[type="range"] {
     width: 100%;
+}
+
+.closeBtn{
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: .5rem;
+    border: none;
+    background: traansparent;
+    cursor: pointer;
+    color: red;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.closeBtn:hover{
+    background: rgba(0,0,0,0.04); 
+    color: var(--text);
 }

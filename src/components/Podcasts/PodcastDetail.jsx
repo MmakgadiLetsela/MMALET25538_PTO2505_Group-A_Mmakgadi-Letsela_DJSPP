@@ -88,7 +88,7 @@ export default function PodcastDetail({ podcast, genres }) {
 
             const track = {
               id: episodeKey,
-              title: `${podcast.title} - Episode ${episodeNumber} ${ep.title}`,
+              title: `Episode ${episodeNumber} ${ep.title}`,
               src: ep.file,  
               meta: { showTitle: podcast.title, season: seasonNumber, episode: episodeNumber, cover: season.image },
             };
