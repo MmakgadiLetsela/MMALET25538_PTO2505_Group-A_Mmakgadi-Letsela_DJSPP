@@ -8,8 +8,7 @@ export default function Header() {
         {" "}
         <Link to="/">🎙️ PodSURGE</Link>
       </h1>
-      <nav className="nav">
-        
+      <nav className={styles.nav}>
         <Link to="/favorites" className={styles.navLink} aria-label="Favorites">
         Favorites
         </Link>

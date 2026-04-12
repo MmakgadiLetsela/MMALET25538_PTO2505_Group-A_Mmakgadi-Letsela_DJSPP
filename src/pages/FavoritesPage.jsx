@@ -7,6 +7,7 @@ import React, { useContext, useMemo, useState } from "react";
 import { FavoritesContext } from "../context/FavouritesContext.jsx"
 import FavoriteButton from "../components/Favorites/FavoriteButton.jsx";
 import styles from "./FavoritesPage.module.css";
+import { useNavigate } from "react-router-dom";
 
 function groupByShow(favorites) {
     return favorites.reduce((acc, f) => {
@@ -17,10 +18,12 @@ function groupByShow(favorites) {
     }, {});
 }
 
+
 export default function FavoritesPage() {
     const { favorites = [], removeFavorite } = useContext(FavoritesContext);
     const [showSort, setShowSort] = useState("title-asc");
     const [episodeSort, setEpisodeSort] = useState("date-new");
+    const navigate = useNavigate();
 
     const grouped = useMemo(() => {
         const g = groupByShow(favorites);
@@ -42,9 +45,14 @@ export default function FavoritesPage() {
     return (
         <div className={styles.page}>
             <header className={styles.header}>
-                <h2>Favorites</h2>
+                <div>
+                    <h2>Favorites</h2>
+                     <button className={styles.backBtn} onClick={() => navigate(-1)}>
+                            ← Back
+                    </button>
+                </div>
                 <div className={styles.controls}>
-                    <label>
+                    <label className={styles.sortLabel}>
                         Show sort:
                         <select value={showSort} onChange={(e) => setShowSort(e.target.value)}>
                             <option value="title-asc">Title A → Z</option>
@@ -52,7 +60,7 @@ export default function FavoritesPage() {
                         </select>
                     </label>
 
-                    <label>
+                    <label className={styles.sortLabel}>
                         Episode sort:
                         <select value={episodeSort} onChange={(e) => setEpisodeSort(e.target.value)}>
                             <option value="date-new">Date added (new → old)</option>

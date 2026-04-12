@@ -1,6 +1,6 @@
 .appHeader {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   padding: 1rem;
   background: var(--bg);
   box-shadow: var(--card-shadow);
@@ -12,17 +12,29 @@
   text-decoration: none;
   color: var(--text-color);
 }
-.nav{
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
+
+
 .navLink{
-  color: var(--text-color);
   text-decoration: none;
   padding: .375rem .5rem;
   border-radius: .375rem;
+  font-size: 1.5rem;
+  background: var(--tags-color);
 }
 .navLink:hover{
   background: rgba(0,0,0,0.04);
+}
+nav{
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav a{
+  color: black;
+}
+
+@media(max-width: 50rem) {
+  nav{
+    flex-direction: column;
+  }
 }
