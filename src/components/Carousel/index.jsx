@@ -14,7 +14,7 @@ import { useNavigate } from "react-router-dom";
 import useCarousel from "./useCarousel.js";
 import Controls from "./Controls.jsx";
 import styles from "./Carousel.module.css";
-import CarouselTrack from "./CarouselTrack.jsx";
+import CarouselTrack from "./Track.jsx"
 
 
 export default function RecommendedCarousel({ visibleCount = 4 }) { 
