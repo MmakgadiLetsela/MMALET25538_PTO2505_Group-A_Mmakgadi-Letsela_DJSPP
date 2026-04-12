@@ -17,3 +17,21 @@ This project introduced new key features such as global audio playback, favoriti
 - Deployed the app to Vercel.
 - Podcasts can be filtered, searched for and paged as already added. 
 
+## Interaction instructions 🔭
+- Change the theme by using the theme toggle in the app header.
+- Add a podcast to favorites by clicking on the favorite button on each episode. Unfavorite the episode by clicking the unfavorite button in the favorites page.
+- Play an episode by clicking the play button on each episode. Pause or seek the player as needed. Close the player when needed.
+
+## Working usage examples 💯
+- Episodes are added to the favorites page under their respective show titles.
+- The theme persists across reloads.
+- The audio player persists across the different pages.
+
+## Acknowledgments 💁
+This project was completed by Mmakgadi Bonolo Letsela for DJSPP. 
+
+## Contact Details ☎️
+[LinkedIn](https://www.linkedin.com/in/mmakgadi-letsela)
+
+[Email](mmakgadi.letsela@gmail.com)
+
