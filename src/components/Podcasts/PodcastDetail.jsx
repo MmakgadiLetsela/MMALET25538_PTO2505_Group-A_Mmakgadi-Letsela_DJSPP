@@ -4,6 +4,7 @@ import styles from "./PodcastDetail.module.css";
 import { formatDate } from "../../utils/formatDate";
 import GenreTags from "../UI/GenreTags";
 import FavoriteButton from "../Favorites/FavoriteButton";
+import PlayButton from "../PlayButton/PlayButton.jsx";
 
 export default function PodcastDetail({ podcast, genres }) {
   const [selectedSeasonIndex, setSelectedSeasonIndex] = useState(0);
@@ -80,10 +81,17 @@ export default function PodcastDetail({ podcast, genres }) {
         </div>
         <div className={styles.episodeList}>
           {season.episodes.map((ep, index) => {
-            // stable composite id when episodes don't have unique ids
+          
             const episodeNumber = ep.episode ?? index + 1;
             const seasonNumber = ep.season ?? selectedSeasonIndex + 1;
             const episodeKey = `${podcast.id}-S${seasonNumber}-E${episodeNumber}`;
+
+            const track = {
+              id: episodeKey,
+              title: `${podcast.title} - Episode ${episodeNumber} ${ep.title}`,
+              src: ep.file,  
+              meta: { showTitle: podcast.title, season: seasonNumber, episode: episodeNumber, cover: season.image },
+            };
 
             return (
               <div key={episodeKey} className={styles.episodeCard}>
@@ -96,6 +104,7 @@ export default function PodcastDetail({ podcast, genres }) {
                 </div>
 
                 <div className={styles.episodeActions}>
+                  <PlayButton track={track} small />
                   <FavoriteButton
                     episode={{
                       id: episodeKey,
