@@ -27,6 +27,9 @@ This project introduced new key features such as global audio playback, favoriti
 - The theme persists across reloads.
 - The audio player persists across the different pages.
 
+## Vercel Live Link 🌐
+[Link](https://podsurge.vercel.app/)
+
 ## Acknowledgments 💁
 This project was completed by Mmakgadi Bonolo Letsela for DJSPP. 
 
